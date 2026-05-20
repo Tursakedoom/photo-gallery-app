@@ -11,7 +11,14 @@ export default function AboutUs() {
 		const params = new URLSearchParams(window.location.search);
 		const target = params.get('url');
 		if (!target) return;
-		window.location.href = target;
+
+		try {
+			const resolved = new URL(target, window.location.origin);
+			if (resolved.origin !== window.location.origin) return;
+			window.location.href = `${resolved.pathname}${resolved.search}${resolved.hash}`;
+		} catch {
+			// Ignore invalid URL values.
+		}
 	}
 
 	useEffect(() => {
